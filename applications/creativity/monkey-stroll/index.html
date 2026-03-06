@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>원숭이 스토롤</title>
+  <style>
+    :root {
+      font-family: 'Nanum Gothic', 'Segoe UI', sans-serif;
+      background: #050c1a;
+      color: #f8f5f2;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, #ffeb9c, #f24a47 60%, #050c1a 120%);
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .sky {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+    .particles {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+      background-size: 4px 4px;
+      animation: float 12s linear infinite;
+      opacity: 0.3;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120px); }
+    }
+    .ground {
+      position: absolute;
+      left: 10%;
+      bottom: 12%;
+      width: 80%;
+      height: 140px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(180deg, #2ece45, #158934);
+      box-shadow: inset 0 0 30px rgba(19, 71, 30, .9);
+    }
+    .monkey {
+      position: absolute;
+      left: -120px;
+      bottom: 170px;
+      width: 140px;
+      height: 140px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Monkeys_eating.png/220px-Monkeys_eating.png') center/cover;
+      background-size: cover;
+      animation: walk 6s linear infinite;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.4));
+    }
+    .monkey::after {
+      content: '정돈스돈스, 신나게 달려!';
+      position: absolute;
+      top: -32px;
+      left: 0;
+      width: 160px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: #fff;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      text-align: center;
+    }
+    @keyframes walk {
+      0% { left: -160px; transform: translateY(0); }
+      50% { left: calc(100% + 20px); transform: translateY(-12px); }
+      100% { left: -160px; }
+    }
+    .flag {
+      position: absolute;
+      right: 6%;
+      bottom: 190px;
+      width: 36px;
+      height: 220px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #cb2121, #7c0202);
+      box-shadow: 0 0 30px rgba(255,255,255,0.4);
+    }
+    .banner {
+      position: absolute;
+      right: 36px;
+      top: 20px;
+      width: 90px;
+      height: 28px;
+      background: #f9e27a;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #2d160c;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .note {
+      position: absolute;
+      left: 5%;
+      bottom: 6%;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 220px;
+      background: rgba(5,12,26,0.6);
+      padding: 12px;
+      border-radius: 14px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.6);
+    }
+    .note strong { color: #ffd871; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="sky"></div>
+    <div class="particles"></div>
+    <div class="ground"></div>
+    <div class="monkey"></div>
+    <div class="flag">
+      <div class="banner">도착!</div>
+    </div>
+    <div class="note">
+      <strong>정돈스돈스의 모험</strong><br />
+      원숭이가 화면을 왕복하며 향해 도착선을 지나치면, 다음 해의 여행을 기록하려는 느낌을 준다.
+    </div>
+  </div>
+</body>
+</html>
